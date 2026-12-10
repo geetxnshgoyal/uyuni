@@ -1,0 +1,2 @@
+- Wait for the database before syncing the CA certificates
+  on start (gh#uyuni-project/uyuni-tools#893)

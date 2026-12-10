@@ -41,6 +41,17 @@ if [ -f "${MANAGER_COMPLETE}" ]; then
             -d "${DBNAME}" -t -A "${@}" 2>/dev/null
     }
 
+    # The database may still be starting or recovering, for example after a host reboot
+    db_timeout="${DB_STARTUP_TIMEOUT:-300}"
+    until run_sql "${DB_NAME}" -c "SELECT 1" > /dev/null; do
+        db_timeout=$((db_timeout - 1))
+        if [ "${db_timeout}" -le 0 ]; then
+            echo "The database is not accepting connections, cannot sync the CA certificates" >&2
+            exit 1
+        fi
+        sleep 1
+    done
+
     # Sync peripheral and hub server root CA certificates from the database
     run_sql "${DB_NAME}" -z -0 \
         -c "SELECT fqdn, root_ca FROM suseISSPeripheral WHERE root_ca IS NOT NULL" \
