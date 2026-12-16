@@ -150,7 +150,9 @@ path = [
   "spacewalk/setup/salt/*.conf",
   "web/.prettier*",
   "web/html/src/.babelrc",
-  "*/po/Makevars"
+  "*/po/Makevars",
+  "node-red-contrib-uyuni/package.json",
+  "node-red-contrib-uyuni/examples/*.json"
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "SUSE LLC"
@@ -192,6 +194,8 @@ path = [
   "java/core/src/main/resources/com/redhat/rhn/frontend/xmlrpc/exception_ranges.txt",
   "java/core/src/test/resources/com/redhat/rhn/common/conf/conf/default/bug154517.conf.rpmsave",
   "java/core/src/test/resources/com/redhat/rhn/common/util/test.file",
+  "java/core/src/test/resources/com/redhat/rhn/common/util/*.xml",
+  "java/core/src/test/resources/com/redhat/rhn/common/validator/*.xsd",
   "java/conf/cobbler/snippets/**",
   "reporting/reports/**",
   "client/rhel/spacewalk-client-tools/doc/AUTHORS",
